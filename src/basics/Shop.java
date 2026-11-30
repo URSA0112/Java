@@ -1,9 +1,8 @@
-package first_package;
+package basics;
 
 import java.util.Scanner;
-import java.math.RoundingMode;
 
-public class shop {
+public class Shop {
 	public static void main(String[] args) {
 		System.out.println(
 				"1.Барааны нэр, 2.Нэгж үнэ , 3.Тоо ширхэг , 4.Хөнгөлөлт (hoorondoo 1 hooson zaitai oruulna uu!) : ");

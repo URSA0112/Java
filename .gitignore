@@ -1,0 +1,16 @@
+# Compiled output (generated automatically when you run code)
+bin/
+out/
+*.class
+
+# IntelliJ settings
+.idea/
+*.iml
+
+# Eclipse settings
+.classpath
+.project
+.settings/
+
+# macOS
+.DS_Store

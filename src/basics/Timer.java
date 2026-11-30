@@ -1,10 +1,10 @@
-package first_package;
+package basics;
 
 import java.util.Scanner;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
-public class timer {
+public class Timer {
 
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);

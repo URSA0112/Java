@@ -1,4 +1,4 @@
-package first_package;
+package basics;
 
 import java.util.Scanner;
 

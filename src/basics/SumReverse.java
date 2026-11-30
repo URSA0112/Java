@@ -1,8 +1,8 @@
-package first_package;
+package basics;
 
 import java.util.Scanner;
 
-public class sum_reverse {
+public class SumReverse {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 		System.out.println("Digit : ");

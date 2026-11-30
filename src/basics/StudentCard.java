@@ -1,8 +1,8 @@
-package first_package;
+package basics;
 
 import java.util.Scanner;
 
-public class myJava1 {
+public class StudentCard {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 
