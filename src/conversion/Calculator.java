@@ -8,6 +8,11 @@ public class Calculator {
             System.out.print("Илэрхийлэл: ");
             String input = sc.nextLine().trim();
 
+            if (input.isEmpty()) {
+                System.out.println("No input");
+                return;
+            }
+
             int indexA = input.indexOf(' ');
             int indexB= input.lastIndexOf(' ');
 
@@ -32,12 +37,12 @@ public class Calculator {
                     } else {
                         result = operation.equals("/") ? (a / b) : (a % b);
                     }
-                    System.out.println("= "+ result);
+
                     break;
 
                 default:
                     System.out.println("Танихгүй оператор!");
             }
-
+            System.out.println("= "+ result);
         }
     }
