@@ -106,9 +106,6 @@ public class Main {
                     default -> System.out.println("Invalid choice");
                 }
             }
-
-        } finally {
-            player.close();
         }
 
         System.out.println("Music Player closed");
