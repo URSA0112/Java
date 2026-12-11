@@ -1,4 +1,4 @@
-package conversion;
+package lecture2_conversion;
 
 import java.util.Scanner;
 

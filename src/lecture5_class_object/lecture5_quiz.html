@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Объект хандалтат програмчлал — Лекц 5: Quiz</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+<!-- Sticky Top Header & Progress Bar -->
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 mb-1">
+            JAVA · OOP ШАЛГАЛТ
+          </span>
+                <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                    Объект хандалтат програмчлал — Лекц 5: Quiz
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500">
+                    Класс ба объект · Битүүмжлэл · Харагдалт
+                </p>
+            </div>
+
+            <!-- Progress Badge -->
+            <div class="flex items-center gap-3 self-start sm:self-center bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200/80">
+                <div class="text-right">
+                    <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Хариулсан</div>
+                    <div id="progress-text" class="text-sm font-bold text-slate-800">0 / 8</div>
+                </div>
+                <div class="w-16 h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- Score Summary Card (Hidden until checked) -->
+    <section id="result-summary" class="hidden mb-8 rounded-2xl border p-6 sm:p-7 shadow-sm transition-all duration-300">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+                <div class="flex items-center gap-2">
+            <span id="summary-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+              Үр дүн
+            </span>
+                </div>
+                <h2 id="summary-score" class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                    0 / 8 зөв
+                </h2>
+                <p id="summary-message" class="text-sm sm:text-base font-medium">
+                    <!-- Tier message injected here -->
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div id="summary-circle" class="w-20 h-20 rounded-2xl flex flex-col items-center justify-center font-extrabold text-xl border-2 shrink-0">
+                    <span id="summary-percent">0%</span>
+                    <span class="text-[10px] font-semibold uppercase tracking-wider opacity-80">Оноо</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lecture Tier Legend -->
+        <div class="mt-5 pt-4 border-t border-black/10 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/60">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <span><strong>7–8 зөв:</strong> Сайн</span>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/60">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                <span><strong>5–6 зөв:</strong> Холбогдох хэсгийг давт</span>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/60">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+                <span><strong>0–4 зөв:</strong> Лекцийг дахин үз</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Questions Container -->
+    <div id="quiz-container" class="space-y-6">
+        <!-- Questions rendered dynamically by JS -->
+    </div>
+
+    <!-- Action Buttons Footer -->
+    <div class="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p id="hint-text" class="text-sm text-slate-500 text-center sm:text-left">
+            Бүх асуултад хариулсны дараа <strong>«Хариуг шалгах»</strong> товчийг дарна уу.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+            <button
+                    id="reset-btn"
+                    type="button"
+                    class="w-full sm:w-auto px-5 py-3 rounded-xl font-semibold text-sm text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 active:scale-[0.99] transition shadow-sm cursor-pointer"
+            >
+                Дахин эхлүүлэх
+            </button>
+            <button
+                    id="check-btn"
+                    type="button"
+                    class="w-full sm:w-auto px-7 py-3 rounded-xl font-semibold text-sm text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] transition shadow-md shadow-indigo-600/20 cursor-pointer flex items-center justify-center gap-2"
+            >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Хариуг шалгах</span>
+            </button>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="py-6 text-center text-xs text-slate-400">
+    Объект хандалтат програмчлал · Лекц 5: Класс ба объект
+</footer>
+
+<script>
+    // Quiz Data extracted from Lecture5_class_object.pdf (Slides 37-41)
+    const quizData = [
+        {
+            id: 1,
+            question: 'Класс ба объектын харьцааг хамгийн зөв тайлбарласан нь аль вэ?',
+            code: null,
+            options: [
+                { key: 'A', text: 'Объект бол класс бүтээх загвар' },
+                { key: 'B', text: 'Класс бол хоосон маягт, объект бол түүнийг бөглөсөн хувь' },
+                { key: 'C', text: 'Нэг класснаас зөвхөн нэг объект үүснэ' },
+                { key: 'D', text: 'Класс програм ажиллах үед л үүснэ' },
+            ],
+            correct: 'B',
+            explanation: 'Класс — загвар (хоосон маягт), объект — түүнээс new-ээр бүтээсэн бодит хувь.',
+        },
+        {
+            id: 2,
+            question: 'Дараах код юу хэвлэх вэ?',
+            code: `Student a = new Student();
+Student b = new Student();
+a.name = "Болд";
+b.name = "Сараа";
+System.out.println(a.name);`,
+            options: [
+                { key: 'A', text: 'Сараа' },
+                { key: 'B', text: 'null' },
+                { key: 'C', text: 'Болд' },
+                { key: 'D', text: 'Хөрвүүлэх алдаа' },
+            ],
+            correct: 'C',
+            explanation: 'a, b хоёр өөр объект тус бүр өөрийн name талбартай.',
+        },
+        {
+            id: 3,
+            question: 'Байгуулагчийн тухай аль нь БУРУУ вэ?',
+            code: null,
+            options: [
+                { key: 'A', text: 'Нэр нь классын нэртэй ижил' },
+                { key: 'B', text: 'void гэж буцаах төрөл бичнэ' },
+                { key: 'C', text: 'new хийхэд автоматаар дуудагдана' },
+                { key: 'D', text: 'Нэг класс хэд хэдэн байгуулагчтай байж болно' },
+            ],
+            correct: 'B',
+            explanation: 'Байгуулагчид буцаах төрөл огт бичихгүй, void ч биш.',
+        },
+        {
+            id: 4,
+            question: 'Дараах код юу хэвлэх вэ?',
+            code: `class Point {
+    int x;
+    Point(int x) { x = x; }
+}
+System.out.println(new Point(5).x);`,
+            options: [
+                { key: 'A', text: '5' },
+                { key: 'B', text: 'Хөрвүүлэх алдаа' },
+                { key: 'C', text: 'null' },
+                { key: 'D', text: '0' },
+            ],
+            correct: 'D',
+            explanation: 'x = x нь параметрийг өөрт нь оноодог. Талбар анхдагч 0 хэвээр. this.x = x хэрэгтэй.',
+        },
+        {
+            id: 5,
+            question: 'Өөр класс дотроос acc.balance = 100 гэж бичвэл юу болох вэ?',
+            code: `class Account {
+    private long balance;
+}`,
+            options: [
+                { key: 'A', text: 'balance 100 болно' },
+                { key: 'B', text: 'balance 0 хэвээр үлдэнэ' },
+                { key: 'C', text: 'Ажиллах үед алдаа гарна' },
+                { key: 'D', text: 'Хөрвүүлэх алдаа: private access' },
+            ],
+            correct: 'D',
+            explanation: 'private талбарт гаднаас хандвал javac «has private access» алдаа өгнө.',
+        },
+        {
+            id: 6,
+            question: 'Хандалтын түлхүүр үг бичээгүй (default) гишүүн хаана харагдах вэ?',
+            code: null,
+            options: [
+                { key: 'A', text: 'Хаа сайгүй' },
+                { key: 'B', text: 'Зөвхөн тухайн класс дотор' },
+                { key: 'C', text: 'Зөвхөн ижил багц дотор' },
+                { key: 'D', text: 'Зөвхөн дэд класст' },
+            ],
+            correct: 'C',
+            explanation: 'default — ижил багц дотор л харагдана.',
+        },
+        {
+            id: 7,
+            question: 'Битүүмжлэлийг зөв хэрэгжүүлсэн нь аль вэ?',
+            code: null,
+            options: [
+                { key: 'A', text: 'Бүх талбарыг public болгох' },
+                { key: 'B', text: 'Бүх методыг private болгох' },
+                { key: 'C', text: 'Талбарыг protected, методыг private болгох' },
+                { key: 'D', text: 'Талбарыг private болгож, шалгалттай public метод өгөх' },
+            ],
+            correct: 'D',
+            explanation: 'Талбарыг нууж, дүрмийг шалгадаг public методоор хандуулна.',
+        },
+        {
+            id: 8,
+            question: 'PIN кодыг хадгалдаг Account класст аль метод байх ЁСГҮЙ вэ?',
+            code: null,
+            options: [
+                { key: 'A', text: 'checkPin(int pin)' },
+                { key: 'B', text: 'withdraw(long amount)' },
+                { key: 'C', text: 'getPin()' },
+                { key: 'D', text: 'getBalance()' },
+            ],
+            correct: 'C',
+            explanation: 'PIN-ийг буцаадаг getter нууцлалыг эвдэнэ. Зөвхөн checkPin() хангалттай.',
+        },
+    ];
+
+    // State
+    let userAnswers = {};
+    let isChecked = false;
+
+    // DOM Elements
+    const quizContainer = document.getElementById('quiz-container');
+    const progressText = document.getElementById('progress-text');
+    const progressBar = document.getElementById('progress-bar');
+    const checkBtn = document.getElementById('check-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const resultSummary = document.getElementById('result-summary');
+    const summaryBadge = document.getElementById('summary-badge');
+    const summaryScore = document.getElementById('summary-score');
+    const summaryMessage = document.getElementById('summary-message');
+    const summaryCircle = document.getElementById('summary-circle');
+    const summaryPercent = document.getElementById('summary-percent');
+    const hintText = document.getElementById('hint-text');
+
+    /**
+     * Lightweight Java syntax highlighter for clean code readability
+     */
+    function highlightJava(rawCode) {
+        // Escape HTML entities first
+        let escaped = rawCode
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+
+        // Tokenize strings, keywords, types, and numbers safely
+        const tokenRegex = /(".*?")|\b(class|public|private|protected|new|void|int|long|double|boolean|return|if|else)\b|\b(Student|Point|Account|System|String)\b|\b(\d+)\b/g;
+
+        return escaped.replace(tokenRegex, (match, str, kw, type, num) => {
+            if (str) return `<span class="text-emerald-300">${str}</span>`;
+            if (kw) return `<span class="text-indigo-300 font-semibold">${kw}</span>`;
+            if (type) return `<span class="text-amber-300">${type}</span>`;
+            if (num) return `<span class="text-sky-300">${num}</span>`;
+            return match;
+        });
+    }
+
+    /**
+     * Render all 8 questions
+     */
+    function renderQuiz() {
+        quizContainer.innerHTML = '';
+
+        quizData.forEach((q) => {
+            const selectedKey = userAnswers[q.id] || null;
+            const isCorrect = selectedKey === q.correct;
+
+            // Card container
+            const card = document.createElement('article');
+            card.id = `question-card-${q.id}`;
+            let cardBorderClass = 'border-slate-200 bg-white';
+            if (isChecked) {
+                cardBorderClass = isCorrect
+                    ? 'border-emerald-300 bg-white ring-1 ring-emerald-200'
+                    : 'border-rose-300 bg-white ring-1 ring-rose-200';
+            }
+            card.className = `rounded-2xl border p-5 sm:p-6 shadow-sm transition-all duration-200 ${cardBorderClass}`;
+
+            // Question Header
+            let statusPill = '';
+            if (isChecked) {
+                if (isCorrect) {
+                    statusPill = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Зөв
+            </span>`;
+                } else {
+                    const label = selectedKey ? 'Буруу' : 'Хариулаагүй';
+                    statusPill = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              ${label}
+            </span>`;
+                }
+            }
+
+            // Code block HTML if applicable
+            const codeHtml = q.code
+                ? `<div class="mt-4 rounded-xl bg-slate-900 text-slate-100 p-4 overflow-x-auto border border-slate-800 shadow-inner">
+               <div class="flex items-center gap-1.5 mb-2.5 opacity-60">
+                 <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                 <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                 <span class="ml-1.5 text-[11px] font-mono text-slate-400">Java</span>
+               </div>
+               <pre class="font-mono text-xs sm:text-sm leading-relaxed"><code>${highlightJava(q.code)}</code></pre>
+             </div>`
+                : '';
+
+            // Options HTML
+            const optionsHtml = q.options
+                .map((opt) => {
+                    const isSelected = selectedKey === opt.key;
+                    const isOptionCorrect = opt.key === q.correct;
+
+                    let optionClasses =
+                        'border-slate-200 bg-slate-50/60 hover:bg-slate-100/80 hover:border-slate-300 text-slate-700';
+                    let badgeClasses =
+                        'bg-white text-slate-600 border-slate-300 group-hover:border-indigo-400 group-hover:text-indigo-600';
+                    let rightIcon = '';
+
+                    if (!isChecked) {
+                        if (isSelected) {
+                            optionClasses =
+                                'border-indigo-500 bg-indigo-50/70 text-indigo-950 ring-1 ring-indigo-500';
+                            badgeClasses = 'bg-indigo-600 text-white border-indigo-600';
+                        }
+                    } else {
+                        // Checked state styling
+                        if (isOptionCorrect) {
+                            optionClasses =
+                                'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500 font-medium';
+                            badgeClasses = 'bg-emerald-600 text-white border-emerald-600';
+                            rightIcon = `<span class="ml-auto shrink-0 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">
+                  ✓ Зөв хариу
+                </span>`;
+                        } else if (isSelected && !isOptionCorrect) {
+                            optionClasses =
+                                'border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500';
+                            badgeClasses = 'bg-rose-600 text-white border-rose-600';
+                            rightIcon = `<span class="ml-auto shrink-0 inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md">
+                  ✕ Таны сонголт
+                </span>`;
+                        } else {
+                            optionClasses = 'border-slate-200 bg-slate-50/40 text-slate-400 opacity-75';
+                            badgeClasses = 'bg-slate-100 text-slate-400 border-slate-200';
+                        }
+                    }
+
+                    const cursorClass = isChecked ? 'cursor-default' : 'cursor-pointer';
+
+                    return `
+              <button
+                type="button"
+                data-qid="${q.id}"
+                data-key="${opt.key}"
+                ${isChecked ? 'disabled' : ''}
+                class="option-btn group w-full text-left flex items-center gap-3.5 p-3.5 rounded-xl border transition-all duration-150 ${optionClasses} ${cursorClass}"
+              >
+                <span class="w-8 h-8 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${badgeClasses}">
+                  ${opt.key}
+                </span>
+                <span class="text-sm sm:text-[15px] leading-snug font-mono-inline">${escapeHtml(opt.text)}</span>
+                ${rightIcon}
+              </button>
+            `;
+                })
+                .join('');
+
+            // Explanation HTML (Shown after checking)
+            const explanationHtml = isChecked
+                ? `<div class="mt-4 p-4 rounded-xl bg-slate-100/90 border border-slate-200/90 flex items-start gap-3">
+               <div class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
+                 i
+               </div>
+               <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                 <span class="font-bold text-slate-900">Тайлбар: </span>${escapeHtml(q.explanation)}
+               </div>
+             </div>`
+                : '';
+
+            card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                ${q.id}
+              </span>
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                ${escapeHtml(q.question)}
+              </h3>
+            </div>
+            ${statusPill}
+          </div>
+          ${codeHtml}
+          <div class="mt-4 space-y-2.5">
+            ${optionsHtml}
+          </div>
+          ${explanationHtml}
+        `;
+
+            quizContainer.appendChild(card);
+        });
+
+        // Attach click listeners to options
+        if (!isChecked) {
+            document.querySelectorAll('.option-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const qId = Number(btn.dataset.qid);
+                    const key = btn.dataset.key;
+                    userAnswers[qId] = key;
+                    updateProgress();
+                    renderQuiz();
+                });
+            });
+        }
+    }
+
+    /**
+     * Escape plain HTML characters
+     */
+    function escapeHtml(str) {
+        return str
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
+    /**
+     * Update top progress bar
+     */
+    function updateProgress() {
+        const answeredCount = Object.keys(userAnswers).length;
+        const total = quizData.length;
+        const pct = Math.round((answeredCount / total) * 100);
+        progressText.textContent = `${answeredCount} / ${total}`;
+        progressBar.style.width = `${pct}%`;
+    }
+
+    /**
+     * Check all answers and display summary + per-question feedback
+     */
+    function checkAllResults() {
+        if (isChecked) return;
+
+        isChecked = true;
+        let score = 0;
+
+        quizData.forEach((q) => {
+            if (userAnswers[q.id] === q.correct) {
+                score++;
+            }
+        });
+
+        const total = quizData.length;
+        const percent = Math.round((score / total) * 100);
+
+        // Determine evaluation tier (Slide 41)
+        let tierStyles = {};
+        if (score >= 7) {
+            tierStyles = {
+                card: 'bg-emerald-50 border-emerald-300 text-emerald-950',
+                badge: 'bg-emerald-200 text-emerald-900',
+                badgeText: 'Сайн (7–8 зөв)',
+                circle: 'bg-white border-emerald-500 text-emerald-700',
+                message: 'Сайн байна! Та сэдвийг маш сайн ойлгожээ.',
+            };
+        } else if (score >= 5) {
+            tierStyles = {
+                card: 'bg-amber-50 border-amber-300 text-amber-950',
+                badge: 'bg-amber-200 text-amber-900',
+                badgeText: 'Дунд зэрэг (5–6 зөв)',
+                circle: 'bg-white border-amber-500 text-amber-700',
+                message: 'Дунд зэрэг. Холбогдох хэсгийг дахин давтаарай.',
+            };
+        } else {
+            tierStyles = {
+                card: 'bg-rose-50 border-rose-300 text-rose-950',
+                badge: 'bg-rose-200 text-rose-900',
+                badgeText: 'Дахин судлах (0–4 зөв)',
+                circle: 'bg-white border-rose-500 text-rose-700',
+                message: 'Лекцийг дахин сайтар үзэж судлаарай.',
+            };
+        }
+
+        // Populate summary card
+        resultSummary.className = `mb-8 rounded-2xl border p-6 sm:p-7 shadow-sm transition-all duration-300 ${tierStyles.card}`;
+        summaryBadge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide ${tierStyles.badge}`;
+        summaryBadge.textContent = tierStyles.badgeText;
+        summaryScore.textContent = `${score} / ${total} зөв`;
+        summaryMessage.textContent = tierStyles.message;
+        summaryCircle.className = `w-20 h-20 rounded-2xl flex flex-col items-center justify-center font-extrabold text-xl border-2 shrink-0 ${tierStyles.circle}`;
+        summaryPercent.textContent = `${percent}%`;
+
+        resultSummary.classList.remove('hidden');
+
+        // Disable check button visually
+        checkBtn.disabled = true;
+        checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        checkBtn.classList.remove('hover:bg-indigo-700');
+        hintText.innerHTML = 'Шалгалтын хариу болон тайлбарыг доороос хянана уу.';
+
+        renderQuiz();
+
+        // Smooth scroll to top summary card
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Reset quiz to initial state
+     */
+    function resetQuiz() {
+        userAnswers = {};
+        isChecked = false;
+        resultSummary.classList.add('hidden');
+
+        checkBtn.disabled = false;
+        checkBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        checkBtn.classList.add('hover:bg-indigo-700');
+        hintText.innerHTML =
+            'Бүх асуултад хариулсны дараа <strong>«Хариуг шалгах»</strong> товчийг дарна уу.';
+
+        updateProgress();
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Event Listeners
+    checkBtn.addEventListener('click', checkAllResults);
+    resetBtn.addEventListener('click', resetQuiz);
+
+    // Initial render
+    renderQuiz();
+</script>
+</body>
+</html>

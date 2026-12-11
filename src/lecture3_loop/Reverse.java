@@ -1,4 +1,4 @@
-package loop;
+package lecture3_loop;
 
 import java.util.Scanner;
 

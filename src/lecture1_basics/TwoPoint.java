@@ -1,4 +1,4 @@
-package basics;
+package lecture1_basics;
 import java.util.Scanner;
 
 public class TwoPoint {

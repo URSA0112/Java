@@ -1,4 +1,4 @@
-package loop;
+package lecture3_loop;
 
 public class Climate {
     public static void main(String[] args) {
