@@ -4,9 +4,11 @@ class Card {
     private final String cardNumber;
     private long balance;
 
-    Card(String cardNumber) {
+
+    Card(String cardNumber, long balance) {
+
         this.cardNumber = cardNumber;
-        this.balance = 2000;
+        this.balance = balance;
     }
 
     public String getCardNumber() {
@@ -14,9 +16,12 @@ class Card {
     }
 
     public long getBalance() {
-        return balance;
+            return balance;
     }
 
+    void setter(){
+
+    }
     public void pay(int userType) {
         String userName;
         int ticketPrice;
@@ -75,40 +80,9 @@ class Card {
 
 public class work2_BusCard {
     static void main() {
-        Card card1 = new Card("0000 1111");
-        Card card2 = new Card("0000 2222");
-        Card card3 = new Card("0000 3333");
+        Card card1 = new Card("0000 1211", 3400);
 
-        System.out.printf("""
-                ====== CARD 1 ======
-                Картын дугаар: %s
-                Анхны үлдэгдэл: %d₮
-                """, card1.getCardNumber(), card1.getBalance());
-// 1 = huuhed 2=Oyutan 3=Tom hun 4 = undur nastan
-        card1.pay(1);
-        card1.topUp(3000);
-        card1.topUp(-100);
 
-        System.out.printf("""
-                
-                ====== CARD 2 ======
-                Картын дугаар: %s
-                Анхны үлдэгдэл: %d₮
-                """, card2.getCardNumber(), card2.getBalance());
-
-        card2.pay(4);
-
-        System.out.printf("""
-
-                ====== CARD 3 ======
-                Картын дугаар: %s
-                Анхны үлдэгдэл: %d₮
-                """, card3.getCardNumber(), card3.getBalance());
-
-        card3.pay(3);
-        card3.topUp(500);
-        card3.pay(3);
-        card3.topUp(-100);
 
     }
 }
