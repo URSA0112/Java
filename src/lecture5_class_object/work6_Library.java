@@ -43,7 +43,6 @@ class Library {
         return true;
     }
 
-    // Search only up to 'count', return Book or null
     Book findByTitle(String title) {
         for (int i = 0; i < count; i++) {
             if (books[i] != null && books[i].title.equalsIgnoreCase(title)) {
@@ -53,7 +52,6 @@ class Library {
         return null;
     }
 
-    // Borrow logic separated cleanly from search
     boolean borrow(String title) {
         Book found = findByTitle(title);
         if (found == null) {
